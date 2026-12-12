@@ -1,0 +1,12 @@
+import React,{useEffect,useState} from 'react';
+import api from '../../services/api';
+import DashboardLayout from '../../components/DashboardLayout';
+
+const Profile=()=>{
+ const [profile,setProfile]=useState({fullName:'',mobile:'',department:'',email:'',employeeId:''});const [password,setPassword]=useState({currentPassword:'',newPassword:'',confirmPassword:''});const [message,setMessage]=useState('');
+ useEffect(()=>{api.get('/users/profile').then(({data})=>setProfile(data.user))},[]);
+ const saveProfile=async(e)=>{e.preventDefault();const {data}=await api.put('/users/profile',profile);setProfile(data.user);setMessage('Profile updated')};
+ const savePassword=async(e)=>{e.preventDefault();await api.put('/auth/change-password',password);setPassword({currentPassword:'',newPassword:'',confirmPassword:''});setMessage('Password changed')};
+ return <DashboardLayout><h1>Employee Profile</h1>{message&&<div className="alert alert-success">{message}</div>}<div className="detail-grid"><form className="panel form" onSubmit={saveProfile}><label>Full name<input value={profile.fullName||''} onChange={e=>setProfile({...profile,fullName:e.target.value})}/></label><label>Mobile number<input value={profile.mobile||''} onChange={e=>setProfile({...profile,mobile:e.target.value})}/></label><label>Department<select value={profile.department||''} onChange={e=>setProfile({...profile,department:e.target.value})}><option>Information Technology</option><option>Human Resources</option><option>Finance</option><option>Operations</option><option>Marketing</option><option>Administration</option><option>Other</option></select></label><label>Email<input value={profile.email||''} readOnly/></label><label>Employee ID<input value={profile.employeeId||''} readOnly/></label><button className="button button-primary">Save Profile</button></form><form className="panel form" onSubmit={savePassword}><h2>Change Password</h2><label>Current password<input type="password" value={password.currentPassword} onChange={e=>setPassword({...password,currentPassword:e.target.value})}/></label><label>New password<input type="password" value={password.newPassword} onChange={e=>setPassword({...password,newPassword:e.target.value})}/></label><label>Confirm password<input type="password" value={password.confirmPassword} onChange={e=>setPassword({...password,confirmPassword:e.target.value})}/></label><button className="button button-primary">Change Password</button></form></div></DashboardLayout>;
+};
+export default Profile;
