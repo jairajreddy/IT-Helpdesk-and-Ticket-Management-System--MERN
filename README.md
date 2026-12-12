@@ -98,3 +98,13 @@ Use fictional data and sign out between roles.
 4. **Employee** — Open the same ticket and review the timeline and resolution. If printing works, close the ticket and submit feedback. If the issue persists, reopen it before closing.
 
 > **Local demo only** — The development administrator uses `admin@gmail.com` with password `admin`. Keep this setup private to your machine. Production mode disables this login. Configure a separate administrator authentication mechanism before deploying.
+
+## Working with CodeZero
+
+Open the project root in your editor so CodeZero can follow requests across both the React frontend and the Express API. Try these prompts when exploring or changing the application.
+
+1. **Understand the structure** — “Explain what the `Frontend` and `Backend` folders do. Show how a request from the employee dashboard reaches MongoDB.”
+2. **Trace a login** — “Follow login from the React form to the backend. Where is the user's role determined, and how does it affect which dashboard opens?”
+3. **Investigate a bug** — “A technician's ticket status update fails. Trace the request and check the allowed status transitions. Identify the cause before suggesting a fix.”
+4. **Plan a feature** — “Plan a search by ticket ID. Explain which screens and API routes would change and how to preserve ticket access permissions. Wait for my approval before editing files.”
+5. **Review changes** — “Review my current changes for mistakes and missing tests. Pay particular attention to who can read internal notes and who can reopen a ticket.”
