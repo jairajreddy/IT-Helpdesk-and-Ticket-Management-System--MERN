@@ -99,12 +99,14 @@ Use fictional data and sign out between roles.
 
 > **Local demo only** — The development administrator uses `admin@gmail.com` with password `admin`. Keep this setup private to your machine. Production mode disables this login. Configure a separate administrator authentication mechanism before deploying.
 
-## Working with CodeZero
+## AI development experience
 
-Open the project root in your editor so CodeZero can follow requests across both the React frontend and the Express API. Try these prompts when exploring or changing the application.
+I used Code0 as an AI coding assistant while building the MERN IT Helpdesk and Ticket Management System. By following requests through the codebase, I learned how the React frontend communicates with the Express API and how the backend reads and writes data in MongoDB. I also used Code0 to plan changes and review my work before testing it.
 
-1. **Understand the structure** — “Explain what the `Frontend` and `Backend` folders do. Show how a request from the employee dashboard reaches MongoDB.”
-2. **Trace a login** — “Follow login from the React form to the backend. Where is the user's role determined, and how does it affect which dashboard opens?”
-3. **Investigate a bug** — “A technician's ticket status update fails. Trace the request and check the allowed status transitions. Identify the cause before suggesting a fix.”
-4. **Plan a feature** — “Plan a search by ticket ID. Explain which screens and API routes would change and how to preserve ticket access permissions. Wait for my approval before editing files.”
-5. **Review changes** — “Review my current changes for mistakes and missing tests. Pay particular attention to who can read internal notes and who can reopen a ticket.”
+### Tasks I used Code0 for
+
+1. **Understanding the project structure** — I explored the `Frontend` and `Backend` folders to understand what each part of the application does.
+2. **Tracing login** — I followed a login request from the React form through the API to see how the backend authenticates users and how React routes each user to the right dashboard based on their role.
+3. **Understanding ticket handling** — I traced ticket creation, technician assignment, status updates, and resolution history across the frontend and backend.
+4. **Planning improvements** — I asked Code0 to outline small improvements, such as ticket search or stronger form validation, so I could review the plan before approving changes.
+5. **Reviewing changes** — Before building the frontend, I used Code0 to review my changes for possible errors and gaps in test coverage.
